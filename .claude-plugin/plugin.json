@@ -1,11 +1,21 @@
 {
   "name": "jobs-progress-panel",
-  "version": "0.1.0",
-  "description": "A side panel for Claude Code that shows long background jobs (imports, builds, reconciliations) with progress bars, steps, elapsed time and a stalled-job warning",
+  "version": "0.2.0",
+  "description": "A side panel for Claude Code that shows long background jobs (imports, builds, reconciliations) with progress bars, steps, elapsed time and a stalled-job warning. UI in English, Spanish, Russian, Uzbek and Kazakh",
   "author": { "name": "sheroz47-hub", "url": "https://github.com/sheroz47-hub" },
   "homepage": "https://github.com/sheroz47-hub/jobs-progress-panel",
   "repository": "https://github.com/sheroz47-hub/jobs-progress-panel",
   "license": "MIT",
   "keywords": ["progress", "background jobs", "panel", "1c"],
+  "icon": "./.claude-plugin/icon.png",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Panel language",
+      "description": "auto — from LANG / LC_ALL (English if unset); en, es (Español), ru (Русский), uz (O‘zbek), kk (Қазақ)",
+      "default": "auto",
+      "options": ["auto", "en", "es", "ru", "uz", "kk"]
+    }
+  },
   "types": "./types/index.d.ts"
 }

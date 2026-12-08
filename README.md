@@ -1,7 +1,9 @@
+<img src=".claude-plugin/icon.png" width="96" align="right" alt="">
+
 # jobs-progress-panel
 
 **Панель прогресса для Claude Code** — видно, на какой стадии долгие фоновые задания:
-загрузки, сборки, сверки, выгрузки. *(English below.)*
+загрузки, сборки, сверки, выгрузки. *(English, Español, O‘zbek, Қазақ — ниже.)*
 
 ```
 ⏳ Сверка сотрудников — 71%
@@ -31,6 +33,18 @@ claude plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progre
 
 В приложении Claude (вкладка Code): «+» рядом с полем ввода → Plugins → Add marketplace
 `sheroz47-hub/jobs-progress-panel` → Add plugin.
+
+## Язык панели
+
+Английский, испанский, русский, узбекский, казахский. По умолчанию `auto` — по переменным
+`LANG` / `LC_ALL` (в Windows их обычно нет, тогда английский). Выбрать явно: `/config` →
+jobs-progress-panel → Panel language, или из командной строки:
+
+```
+echo {"language":"ru"} | claude plugin configure jobs-progress-panel@jobs-progress-panel --values-stdin
+```
+
+Названия заданий и шагов панель показывает как есть — на том языке, на каком их пишет задание.
 
 ## Как задание сообщает о ходе
 
@@ -80,7 +94,10 @@ with Progress('Сверка сотрудников', total=886, steps=3) as pr:
 A side panel for Claude Code that shows long background jobs — imports, builds,
 reconciliations — with a progress bar, the current step, elapsed time, a yellow
 "silent N min" warning for stalled jobs, and ✔/✖ for finished ones (kept for 30 minutes).
-It opens by itself when a new job appears, or with `/progress`. The UI text is in Russian.
+It opens by itself when a new job appears, or with `/progress`.
+
+**Language:** English, Spanish, Russian, Uzbek, Kazakh. `auto` (default) follows `LANG` /
+`LC_ALL`, English when unset; pick one in `/config` → jobs-progress-panel → Panel language.
 
 **Install:** `/plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progress-panel`
 (or `claude plugin install …` from a shell; in the Claude desktop app: + → Plugins →
@@ -90,5 +107,33 @@ Add marketplace → Add plugin).
 `CLAUDE_PROGRESS_DIR`) with `title`, optional `current`/`total`, `step`/`steps`/`stepName`,
 `message`, `status` (`running` | `done` | `error`), `startedAt`, `updatedAt` (Unix ms).
 Ready-made helpers for PowerShell and Python are in `helpers/`.
+
+---
+
+## Español
+
+Panel lateral para Claude Code que muestra las tareas largas en segundo plano —
+importaciones, compilaciones, conciliaciones— con barra de progreso, paso actual, tiempo
+transcurrido, aviso «sin noticias» si una tarea parece colgada y ✔/✖ al terminar.
+Se abre sola con cada tarea nueva o con `/progress`. Instalación:
+`/plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progress-panel`.
+Idioma: `/config` → jobs-progress-panel → Panel language → `es`. Cada tarea escribe
+`~/.claude/progress/<id>.json` (formato arriba); hay ayudantes para PowerShell y Python en `helpers/`.
+
+## O‘zbekcha
+
+Claude Code uchun yon panel: uzoq davom etadigan fon vazifalari — yuklash, yig‘ish,
+solishtirish — jarayonini ko‘rsatadi: foiz chizig‘i, joriy bosqich, o‘tgan vaqt, vazifa
+uzoq vaqt xabar bermasa ogohlantirish, tugaganda ✔/✖. O‘rnatish:
+`/plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progress-panel`.
+Til: `/config` → jobs-progress-panel → Panel language → `uz`.
+
+## Қазақша
+
+Claude Code үшін бүйір панелі: ұзақ фондық тапсырмалардың — жүктеу, құрастыру,
+салыстыру — барысын көрсетеді: пайыз жолағы, ағымдағы қадам, өткен уақыт, тапсырма ұзақ
+хабар бермесе ескерту, аяқталғанда ✔/✖. Орнату:
+`/plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progress-panel`.
+Тіл: `/config` → jobs-progress-panel → Panel language → `kk`.
 
 License: MIT.

@@ -38,11 +38,14 @@ claude plugin install jobs-progress-panel --marketplace sheroz47-hub/jobs-progre
 
 Английский, испанский, русский, узбекский, казахский. По умолчанию `auto` — по переменным
 `LANG` / `LC_ALL` (в Windows их обычно нет, тогда английский). Выбрать явно: `/config` →
-jobs-progress-panel → Panel language, или из командной строки:
+jobs-progress-panel → Panel language, или `/plugin configure jobs-progress-panel`, или из
+Git Bash / Linux / macOS:
 
 ```
-echo {"language":"ru"} | claude plugin configure jobs-progress-panel@jobs-progress-panel --values-stdin
+printf '%s' '{"language":"ru"}' | claude plugin configure jobs-progress-panel@jobs-progress-panel --values-stdin
 ```
+
+Затем перезапустить Claude Code.
 
 Названия заданий и шагов панель показывает как есть — на том языке, на каком их пишет задание.
 

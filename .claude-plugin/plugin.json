@@ -1,0 +1,11 @@
+{
+  "name": "jobs-progress-panel",
+  "version": "0.1.0",
+  "description": "A side panel for Claude Code that shows long background jobs (imports, builds, reconciliations) with progress bars, steps, elapsed time and a stalled-job warning",
+  "author": { "name": "sheroz47-hub", "url": "https://github.com/sheroz47-hub" },
+  "homepage": "https://github.com/sheroz47-hub/jobs-progress-panel",
+  "repository": "https://github.com/sheroz47-hub/jobs-progress-panel",
+  "license": "MIT",
+  "keywords": ["progress", "background jobs", "panel", "1c"],
+  "types": "./types/index.d.ts"
+}

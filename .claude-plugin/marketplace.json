@@ -1,0 +1,6 @@
+{
+  "name": "jobs-progress-panel",
+  "description": "Progress panel for long background jobs in Claude Code",
+  "owner": { "name": "sheroz47-hub" },
+  "plugins": [{ "name": "jobs-progress-panel", "source": "./" }]
+}
